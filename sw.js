@@ -1,6 +1,6 @@
 // Burrow Bug service worker.
-// IMPORTANT: raise CACHE (burrow-bug-v8 -> v9 ...) every time any file changes, or phones keep the old version.
-const CACHE = 'burrow-bug-v8';
+// IMPORTANT: raise CACHE (burrow-bug-v9 -> v10 ...) every time any file changes, or phones keep the old version.
+const CACHE = 'burrow-bug-v9';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'];
 // 'reload' always asks the website itself, not a copy the browser saved minutes ago.
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting())); });

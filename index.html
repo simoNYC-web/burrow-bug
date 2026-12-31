@@ -4,7 +4,7 @@
 <meta name="claude:search" content="A number-digging game for kids. Drag a finger to dig tunnels through soft soil so a round pill bug rolls down, eats berries with equal or smaller numbers, crunches vegetables that help it grow, picks math gates, answers equations to wash muddy balls into fruit and vegetables, and smashes crystal shelves. Gates change every ball that rolls through, so spiky numbers can be shrunk or steered away. Bright cartoon garden and underground caves. Physics digging, number comparison, adding and multiplying game.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-<meta name="version" content="8"><meta name="version-label" content="Version 8"><meta name="build" content="2026-12-31">
+<meta name="version" content="9"><meta name="version-label" content="Version 9"><meta name="build" content="2026-12-31">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="description" content="Dig tunnels, eat number berries and grow big. A free math game for kids that works offline.">
@@ -32,7 +32,7 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-actio
 #say{flex:1;min-width:0;height:46px;display:grid;place-items:center;text-align:center;background:#fff3d6;color:#43213a;border-radius:14px;padding:0 10px;line-height:1.15;font-size:17px}
 #say.sum{font-size:24px;white-space:nowrap}#say.sum.long{font-size:19px}#lv{white-space:nowrap}#say.bad{background:#b81f38;color:#fff;font-size:20px}
 body.play #c{top:64px;height:calc(100% - 64px)}
-#home .pair button{min-width:128px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair button{padding:10px 4px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair button{padding:10px 4px}
 #pause{justify-content:center;background:#0b2430b0}#pause .stack{align-items:stretch;margin-top:18px}
 .screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px}
 #home{justify-content:space-between;padding:max(24px,5vh) 20px max(30px,7vh)}
@@ -55,6 +55,11 @@ h1{font-size:clamp(46px,14vw,72px);line-height:1;letter-spacing:-.02em;color:#43
 .card{background:#fff3d6;color:#43213a;border-radius:30px;padding:26px 22px;width:min(100%,360px);box-shadow:0 9px 0 #c98f4a}
 .card h2{font-size:36px;letter-spacing:-.02em}#stars svg{width:68px;height:68px;margin:8px 2px}
 #again,#lvls,#pause .stack button:not(.go){background:#ffd98a}
+.row{display:flex;gap:10px;align-items:stretch;justify-content:center}#home .row #levels{padding:10px 18px}
+.sw{display:flex;align-items:center;gap:4px;background:#0b2430;color:#fff;border-radius:18px;padding:4px 5px 4px 13px;font-size:16px;line-height:1}.sw span{margin-right:auto;padding-right:7px}
+.sw button,#pause .stack .sw button{min-height:44px;min-width:46px;padding:0 8px;background:none;color:#cfe0e6;box-shadow:none;border-radius:14px;font-size:16px;transform:none}.sw button[aria-pressed=true],#pause .stack .sw button[aria-pressed=true]{background:#ffd23f;color:#43213a}
+.sws{display:flex;flex-direction:column;gap:10px}@media(max-width:350px){#home .row #levels{padding:10px 12px}#home .row{gap:8px}.sw{padding-left:11px}.sw button{min-width:44px}}
+@media(max-height:500px){#pause .card{width:min(100%,460px)}.sws{flex-direction:row}}
 #song{font-size:16px;line-height:1.25;min-height:20px}#song:empty{display:none}
 #msg{margin:6px 0 20px;font-size:19px}
 #updBar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;background:#ffd23f;white-space:nowrap}#updBar:active{transform:translate(-50%,4px)}
@@ -87,9 +92,9 @@ h1{font-size:clamp(46px,14vw,72px);line-height:1;letter-spacing:-.02em;color:#43
 <canvas id="c" aria-label="Game area. Drag to dig tunnels."></canvas>
 <div id="hud" hidden><div id="bar"><button id="stop" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16" rx="2"/><rect x="14" y="4" width="5" height="16" rx="2"/></svg></button><div id="info"><div id="lv"></div><div id="cup" role="img" aria-label="Water"><svg viewBox="0 0 24 24"><defs><clipPath id="dropc"><path d="M12 2C8 8 4.500 11.500 4.500 15.500a7.500 7.500 0 0 0 15 0C19.500 11.500 16 8 12 2z"/></clipPath></defs><g clip-path="url(#dropc)"><rect width="24" height="24" fill="#24505f"/><rect id="cupFill" y="3" width="24" height="24" fill="#5fd0f0"/></g><path d="M12 2C8 8 4.500 11.500 4.500 15.500a7.500 7.500 0 0 0 15 0C19.500 11.500 16 8 12 2z" fill="none" stroke="#fff" stroke-width="1.7"/></svg></div><div id="hearts"></div></div><div id="say" role="status" hidden></div></div></div>
 <section id="home" class="screen"><div><h1>Burrow Bug</h1><p>Dig down. Eat berries. Grow big!</p></div>
-<div class="stack"><div class="modes" role="group" aria-label="Game size"><button id="mL">Little digger<small>small numbers, no hearts lost</small></button><button id="mB">Big digger<small>gates, puzzles, big numbers</small></button></div><button class="go" id="play">Dig!</button><div class="pair"><button id="levels">Levels</button><button id="mus2"></button></div></div><div id="ver"><div id="vt" role="status"><b>Version 8</b><small>Dec 31, 2026</small></div><button id="upd">Update</button></div></section>
+<div class="stack"><div class="modes" role="group" aria-label="Game size"><button id="mL">Little digger<small>small numbers, no hearts lost</small></button><button id="mB">Big digger<small>gates, puzzles, big numbers</small></button></div><button class="go" id="play">Dig!</button><div class="row"><button id="levels">Levels</button><div class="sw" id="mus2" role="group" aria-label="Music"><span>Music</span><button data-on="0">Off</button><button data-on="1">On</button></div></div></div><div id="ver"><div id="vt" role="status"><b>Version 9</b><small>Dec 31, 2026</small></div><button id="upd">Update</button></div></section>
 <section id="map" class="screen" hidden><header><button id="mapback">Back</button><h2>Pick a level</h2></header><div id="grid"></div></section>
-<section id="pause" class="screen" hidden><div class="card"><h2>Paused</h2><div class="stack"><button class="go" id="on">Keep digging</button><button id="redo">Start level again</button><button id="back">Levels</button><div class="pair"><button id="mus"></button><button id="mute"></button></div><p id="song"></p></div></div></section>
+<section id="pause" class="screen" hidden><div class="card"><h2>Paused</h2><div class="stack"><button class="go" id="on">Keep digging</button><button id="redo">Start level again</button><button id="back">Levels</button><div class="sws"><div class="sw" id="mus" role="group" aria-label="Music"><span>Music</span><button data-on="0">Off</button><button data-on="1">On</button></div><div class="sw" id="mute" role="group" aria-label="Sound"><span>Sound</span><button data-on="0">Off</button><button data-on="1">On</button></div></div><p id="song"></p></div></div></section>
 <section id="wash" class="screen" hidden role="dialog" aria-label="Math puzzle"><div id="bub"><div id="eq"></div><div id="tip" role="status"></div></div><div id="pad"></div></section>
 <section id="end" class="screen" hidden><div class="card"><h2 id="et"></h2><div id="stars"></div><p id="msg"></p><div class="stack"><button class="go" id="next"></button><button id="again">Dig it again</button><button id="lvls">Levels</button></div></div></section>
 <script>
@@ -546,17 +551,18 @@ function points(L){const v=G.top*(G.passed+1),b=save.pts[L.n]||0;if(v>b){save.pt
 function finish(win){const L=G.L;$('et').textContent=win?['','Good digging!','Great digging!','Super digging!'][G.stars]:'Boing! Too big!';$('stars').innerHTML=win?[1,2,3].map(i=>starSvg(i<=G.stars)).join(''):'';
  $('msg').textContent=win?(L.mode==='little'?'':points(L)+' ')+(G.stars<3?`You broke ${G.passed} crystal ${G.passed===1?'shelf':'shelves'}. Eat more to break ${need(L)[G.stars-1]}!`:`You broke ${G.passed} crystal shelves${G.ate?` and ate ${G.ate===1?'a healthy treat':G.ate+' healthy treats'}`:''}!`):`${G.why[0]} is bigger than ${G.why[1]}. Eat smaller numbers first.`;
  $('next').textContent=win?'Next level':'Try again';$('next').onclick=()=>go(win?L.n+1:L.n);$('again').hidden=!win;$('again').onclick=()=>go(L.n);show('end')}
-const muteLabel=()=>{$('mute').textContent=save.mute?'Sound: off':'Sound: on';$('song').textContent=save.musicOn?'Song: '+SONGS[beat.k===(G&&G.L.n)?beat.s:((G?G.L.n:1)-1)%SONGS.length].name:'';$('mus').textContent=$('mus2').textContent=save.musicOn?'Music: on':'Music: off'};
-$('mus').onclick=$('mus2').onclick=()=>{save.musicOn=!save.musicOn;store();muteLabel();wake()};
+const setSw=(id,on)=>{for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',(b.dataset.on==='1')===on)};
+const muteLabel=()=>{setSw('mute',!save.mute);setSw('mus',save.musicOn);setSw('mus2',save.musicOn);$('song').textContent=save.musicOn?'Song: '+SONGS[beat.k===(G&&G.L.n)?beat.s:((G?G.L.n:1)-1)%SONGS.length].name:'';};
+const onSw=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;f(b.dataset.on==='1');store();muteLabel();wake()};
+onSw('mus',v=>save.musicOn=v);onSw('mus2',v=>save.musicOn=v);onSw('mute',v=>save.mute=!v);
 $('play').onclick=()=>go(reached());$('levels').onclick=map;$('mapback').onclick=home;$('back').onclick=$('lvls').onclick=map;$('stop').onclick=pause;$('on').onclick=resume;$('redo').onclick=()=>go(G.L.n);
 $('mL').onclick=()=>{save.mode='little';store();modes()};$('mB').onclick=()=>{save.mode='big';store();modes()};
-$('mute').onclick=()=>{save.mute=!save.mute;store();muteLabel();wake()};
 $('grid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)go(+b.dataset.n)};
 $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(i=>`<button data-k="${i}">${i}</button>`).join('')+'<button id="skip">Not now</button><button data-k="del" aria-label="Erase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h12v14H8l-6-7zM11.500 9.500l5 5M16.500 9.500l-5 5"/></svg></button><button data-k="ok" id="ok">Wash!</button>';
 $('pad').onclick=e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)};$('skip').onclick=skipWash;
 addEventListener('keydown',e=>{if($('wash').hidden)return;const k=/^\d$/.test(e.key)?e.key:{Backspace:'del',Enter:'ok'}[e.key];if(k){e.preventDefault();key(k)}else if(e.key==='Escape')skipWash()});
 // Update: the website copy checks for a newer version; any other copy just says how to get one
-const VERSION=8,verSay=(a,b)=>{$('vt').innerHTML=`<b>${a}</b><small>${b}</small>`};
+const VERSION=9,verSay=(a,b)=>{$('vt').innerHTML=`<b>${a}</b><small>${b}</small>`};
 $('upd').onclick=async()=>{const u=$('upd');if(u.disabled)return;
  if(!window.siteUpdate){verSay('Version '+VERSION,'Reopen to get the newest.');return}
  u.disabled=true;verSay('Checking...','Version '+VERSION);let m;try{m=await window.siteUpdate(VERSION,v=>verSay('Getting version '+v,'One moment...'))}catch(e){m=navigator.onLine===false?['No internet','Connect, then try again.']:['Could not update','Please try again later.']}
